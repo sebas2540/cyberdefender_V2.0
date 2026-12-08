@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://dnoht5lscfai4"]
+
+[ext_resource type="Script" path="res://menu_principal.gd" id="1_menu"]
+[ext_resource type="Script" path="res://fondo_cyber.gd" id="2_fondo"]
+[ext_resource type="Script" uid="uid://df5gucq11byj5" path="res://opciones_menu.gd" id="3_opc"]
+
+[node name="MenuPrincipal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Fondo" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_fondo")
+
+[node name="Centrador" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Columna" type="VBoxContainer" parent="Centrador"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="OpcionesMenu" type="VBoxContainer" parent="Centrador/Columna"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+script = ExtResource("3_opc")
+
+[node name="Continuar" type="Button" parent="Centrador/Columna/OpcionesMenu"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "▶   Continuar"
+
+[node name="NuevaPartida" type="Button" parent="Centrador/Columna/OpcionesMenu"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "✚   Nueva partida"
+
+[node name="CargarPantalla" type="Button" parent="Centrador/Columna/OpcionesMenu"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "⟲   Cargar respaldo"
+
+[node name="Opciones" type="Button" parent="Centrador/Columna/OpcionesMenu"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "⚙   Opciones"
+
+[node name="Salir" type="Button" parent="Centrador/Columna/OpcionesMenu"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "⏻   Salir"
+
+[node name="InfoGuardado" type="Label" parent="Centrador/Columna"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Pie" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -44.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+vertical_alignment = 1

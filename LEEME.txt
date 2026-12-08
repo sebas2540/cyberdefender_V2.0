@@ -1,0 +1,36 @@
+CYBERDEFENDER - versión 2.0 (mejorada)
+======================================
+
+El registro completo (de qué trata, cómo se juega, todos los sistemas, soluciones,
+archivos y cambios) está en: REGISTRO_DEL_JUEGO.md
+
+CÓMO ABRIRLO
+1. Abre Godot 4.7 -> Importar -> elige el project.godot de esta carpeta.
+2. Pulsa F5. Arranca el menú principal.
+   (F11 cambia a pantalla completa en cualquier momento.)
+
+SI ALGO FALLA
+Abre la pestaña "Salida" (abajo) y copia el primer error en rojo, con el nombre del archivo y la línea.
+
+RESUMEN RÁPIDO
+- Eres el técnico de seguridad de empresa.local. Cada turno llegan correos: decide si son
+  legítimos o si hay que reportarlos. Examina las pistas, pasa el ratón por los enlaces y
+  pregunta a un compañero si dudas.
+- 4 turnos y 16 correos principales, además de encargos extra aleatorios.
+- Si abres un adjunto o enlace malicioso, salta un incidente con un minijuego de contención.
+- Racha (hasta +50 %), bono por investigación completa (+20 %), reputación de la red,
+  estrellas por turno, 11 logros, minijuego Escáner rápido, tienda con 5 mejoras y 7 fondos,
+  guía integrada y evaluación final con nota S-D.
+
+PRUEBA RÁPIDA (10 minutos)
+1. Menú -> Nueva partida. Sale la pantalla de turno (clic para saltar) y luego el escritorio.
+2. Correo -> "Factura de octubre". Pulsa los chips 🔍 de Adjunto y Remitente: salen pistas.
+3. Verificar con compañero -> Reportar: aparece el sello CORRECTO, créditos flotantes y sonido.
+4. Abre otro correo malicioso y pulsa su adjunto: salta el incidente.
+5. Resuelve los 4 correos -> Turno -> Cerrar turno (estrellas) -> Siguiente turno.
+6. Escáner: juega 30 s con las flechas ← / →.
+7. Tienda: compra "Vista previa de enlaces". Logros: revisa lo desbloqueado.
+8. Al cerrar el turno 4 -> "Ver evaluación final".
+
+COPIA DEL ORIGINAL
+La versión original, sin cambios, está en: ..\cyber-defender_respaldo_original
