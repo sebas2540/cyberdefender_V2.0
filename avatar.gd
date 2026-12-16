@@ -1,6 +1,6 @@
 class_name Avatar
 extends Control
-## Círculo con las iniciales del remitente. El color sale del nombre, así cada
+## Cuadro con las iniciales del remitente. El color sale del nombre, así cada
 ## remitente tiene siempre el mismo.
 
 var nombre := "":
@@ -18,8 +18,10 @@ func _draw() -> void:
 	var r := minf(size.x, size.y) / 2.0
 	var c := size / 2.0
 	var tono := float(absi(nombre.hash()) % 360) / 360.0
-	draw_circle(c, r, Color.from_hsv(tono, 0.5, 0.62))
-	draw_arc(c, r - 1.0, 0.0, TAU, 32, Color(1, 1, 1, 0.35), 1.5, true)
+	var cuadro := Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0)
+	var base := Color.from_hsv(tono, 0.5, 0.62)
+	draw_rect(cuadro, base)
+	draw_rect(cuadro.grow(-1.0), base.lightened(0.35), false, 2.0)
 	var ini := _iniciales()
 	var f := Tema.negrita()
 	var fs := int(r * 0.8)

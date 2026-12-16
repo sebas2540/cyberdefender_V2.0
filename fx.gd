@@ -81,6 +81,19 @@ static func destello(padre: Control, color: Color, dur: float = 0.45) -> void:
 	tw.tween_callback(r.queue_free)
 
 
+## Interferencia de señal con los fotogramas de glitch (errores). Con "Reducir
+## animaciones" se sustituye por un destello rojo suave, sin parpadeos.
+static func glitch(padre: Control, dur: float = 0.45, fuerza: float = 1.0, con_sonido: bool = true) -> void:
+	if padre == null or not is_instance_valid(padre):
+		return
+	if not animaciones():
+		destello(padre, Color(Tema.PELIGRO, 0.18), 0.35)
+		return
+	if con_sonido:
+		Sonido.tocar("glitch", -8.0)
+	GlitchFrames.rafaga(padre, dur, fuerza)
+
+
 ## Texto que sube y se desvanece (premios). "pos" es una posición global de pantalla.
 static func flotante(pos: Vector2, texto: String, color: Color, tam: int = 26) -> void:
 	if capa == null or not is_instance_valid(capa):

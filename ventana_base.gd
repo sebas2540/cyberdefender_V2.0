@@ -40,9 +40,6 @@ func _ready() -> void:
 
 	# Marco de cristal oscuro con sombra.
 	_marco = Tema.caja(Color(Tema.PANEL, 0.97), Tema.BORDE, 10, 1, 1, 1)
-	_marco.shadow_color = Color(0, 0, 0, 0.55)
-	_marco.shadow_size = 22
-	_marco.shadow_offset = Vector2(0, 8)
 	add_theme_stylebox_override("panel", _marco)
 
 	var columna := VBoxContainer.new()
@@ -52,8 +49,6 @@ func _ready() -> void:
 	# Barra de título.
 	_barra = PanelContainer.new()
 	_estilo_barra = Tema.caja(Tema.PANEL_2, Tema.BORDE, 0, 0, 12, 5)
-	_estilo_barra.corner_radius_top_left = 9
-	_estilo_barra.corner_radius_top_right = 9
 	_estilo_barra.border_width_bottom = 1
 	_barra.add_theme_stylebox_override("panel", _estilo_barra)
 	columna.add_child(_barra)
@@ -129,9 +124,8 @@ func al_abrir() -> void:
 func fijar_enfoque(f: bool) -> void:
 	if _marco == null:
 		return
-	_marco.border_color = Color(Tema.ACENTO, 0.75) if f else Tema.BORDE
-	_marco.shadow_color = Color(Tema.ACENTO, 0.16) if f else Color(0, 0, 0, 0.5)
-	_estilo_barra.border_color = Color(Tema.ACENTO, 0.6) if f else Tema.BORDE
+	_marco.border_color = Tema.solido(Color(Tema.ACENTO, 0.75)) if f else Tema.BORDE
+	_estilo_barra.border_color = Tema.solido(Color(Tema.ACENTO, 0.6)) if f else Tema.BORDE
 	_estilo_barra.bg_color = Tema.PANEL_3 if f else Tema.PANEL_2
 	_etiqueta.add_theme_color_override("font_color", Tema.TEXTO if f else Tema.TEXTO_SUAVE)
 

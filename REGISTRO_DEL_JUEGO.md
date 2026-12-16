@@ -42,12 +42,18 @@ Al entrar al escritorio aparece una pantalla tipo terminal con el número de tur
 - **Ventanas**: se arrastran por la barra de título, se minimizan con **—** y se cierran con **✕** o **Esc**.
 
 ### 2.4 Resolver un correo
+La aplicación **Correo** tiene el aspecto de un cliente de correo web (estilo Gmail, en colores claros y esquinas rectas):
+- **Barra superior:** logo, **buscador** (filtra por remitente, dirección, asunto o texto) y el progreso del turno (ej. 1/4) con la racha.
+- **Lateral:** botón **✏ Encargo extra** (pide correos adicionales) y las carpetas **📥 Recibidos** (con el número de pendientes), **🕑 Pendientes**, **⭐ Destacados** (encargos extra) y **✔ Resueltos**.
+- **Lista:** cada fila muestra remitente, hora, asunto y vista previa. Los pendientes van en **negrita**, los resueltos en gris con su etiqueta (✔ Correcto / ✖ Error / ⚠ Incidente) y el abierto se resalta en azul.
+- **Lectura:** arriba la barra de acciones (**⚑ Reportar phishing**, **✔ Es legítimo**, **💬 Verificar**); debajo el asunto, el remitente con su dirección, el mensaje, el enlace en azul y la tarjeta del archivo adjunto.
+
 1. Abre **✉ Correo** y elige un mensaje de la lista.
 2. Lee remitente, dirección, asunto y cuerpo.
 3. Pulsa los chips **🔍 Examinar** (👤 Remitente, 🔗 Enlace, 📎 Adjunto, 📝 Mensaje). Cada uno revela una **pista** con efecto de escritura.
-4. **Pasa el cursor sobre los enlaces**: debajo aparece su **destino real** en amarillo.
-5. Si dudas, pulsa **💬 Verificar con compañero**: aparece un chat que “escribe…” y responde.
-6. Decide con **✔ Es legítimo** o **⚑ Reportar**.
+4. **Pasa el cursor sobre los enlaces**: debajo aparece su **destino real** en color ámbar.
+5. Si dudas, pulsa **💬 Verificar**: aparece un chat que “escribe…” y responde.
+6. Decide con **✔ Es legítimo** o **⚑ Reportar phishing** (barra de acciones, encima del correo).
 7. Aparece un **sello** (CORRECTO / DECISIÓN INCORRECTA / INCIDENTE CONTENIDO), el premio obtenido y la **explicación** de por qué era legítimo o sospechoso.
 
 > ⚠ Hacer clic en el adjunto o el enlace de un correo malicioso **antes de decidir** dispara un incidente. En un correo legítimo no pasa nada, pero abrirlo no cuenta como decidir.
@@ -108,11 +114,11 @@ La pantalla final muestra también aciertos, reputación, nivel, mejor racha, cr
 
 Se disparan al abrir un adjunto o enlace peligroso. Secuencia:
 
-1. **Sobresalto** (2 s): cara pixelada que se deforma, destellos rojos, franjas de interferencia, cursor falso, ventanas de error, alarma y pantalla temblando. *(Se puede desactivar en Opciones: entonces solo aparece un mensaje.)*
+1. **Sobresalto** (2,6 s): empieza la música de terror y una cara monstruosa aparece entre la interferencia de señal con un chillido digital, destellos rojos, franjas de interferencia, cursor falso, ventanas de error, alarma y pantalla temblando. *(Se puede desactivar en Opciones: entonces solo aparece un mensaje.)*
 2. **Panel de recuperación** con temporizador de **75 s** (barra verde → amarilla → roja; en los últimos 10 s suena un tic y el contador late). Se puede quitar el temporizador en Opciones.
 3. **Explicación** del caso y botón *Continuar*.
 
-Si fallas o se acaba el tiempo, **nunca pierdes la partida**: el minijuego se reinicia con **un nivel más de ayuda**.
+Si fallas o se acaba el tiempo, **nunca pierdes la partida**: el minijuego se reinicia con **un nivel más de ayuda** y te avisa cuántos intentos quedan. Solo puedes **equivocarte 2 veces**: al segundo error el equipo de TI contiene el incidente por ti, se muestra **la solución correcta** con su explicación y continúas con la recompensa reducida (sin el logro “Superviviente”).
 
 ### 4.1 Contención de archivo malicioso (adjuntos)
 Alarma a las **10:47** por una conexión externa. Aparece un registro con 5 archivos (hora, origen, actividad, firma). Hay que elegir el culpable y pulsar **☣ Poner en cuarentena**.
@@ -215,7 +221,7 @@ Azul Cyber (gratis), Noche, Aurora y Clásico (60 ₵ cada uno), Neón, Matriz y
 
 | Opción | Efecto |
 |---|---|
-| Permitir sobresaltos | Activa la cara pixelada, destellos y alarma de los incidentes. Desactivada: solo un mensaje. |
+| Permitir sobresaltos | Activa la cara entre la interferencia, destellos y alarma de los incidentes. Desactivada: solo un mensaje. |
 | Incidentes sin temporizador | Quita la cuenta atrás de 75 s. |
 | Reducir animaciones | Quita sacudidas, rebotes, destellos fuertes, confeti y efectos de escritura. |
 | Pantalla completa | También con **F11** en cualquier momento. |
@@ -251,21 +257,24 @@ Los ajustes se guardan aparte (`user://ajustes.cfg`) y valen para cualquier part
 ## 12. Mejoras de esta versión (registro de cambios 1.0 → 2.0)
 
 ### Interfaz y aspecto
-- **Tema visual completo “CyberOS”**: cristal oscuro con acentos neón, aplicado a todos los controles (botones con estados, listas, barras, pestañas, menús, tooltips, diálogos).
+- **Tema visual completo “CyberOS”** con **esquinas rectas y colores sólidos**: ninguna caja, botón, ventana, barra, insignia ni avatar tiene esquinas redondeadas, y todos los rellenos y bordes son opacos (sin transparencias ni sombras difuminadas). Se aplica a todos los controles (botones con estados, listas, barras, pestañas, menús, tooltips y diálogos).
 - **Fuentes del sistema** (Segoe UI, Consolas) con respaldo para emojis: los símbolos ✉ 🛒 ⚙ 🔍 ya no salen como cuadros.
 - Resolución base subida a **1280×720**.
 - **Menú principal nuevo**: fondo animado (rejilla en perspectiva, lluvia de código, barrido y líneas de monitor), escudo con candado y anillos girando, título con efecto glitch, botones que entran escalonados y crecen al pasar el cursor, resumen de la partida y consejos rotativos.
 - **Escritorio nuevo**: fondo con degradado, luces flotantes, ondas y marca de agua; iconos en baldosas de color con insignias; barra de objetivo; barra de tareas con racha, reputación, nivel/XP, créditos con contador animado, reloj y fecha.
-- **Ventanas** con sombra, borde que se ilumina al enfocarlas y animaciones al abrir, cerrar y minimizar.
+- **Iconos del escritorio** ilustrados (sobre, disco, escáner, carrito, trofeo, libro y engranaje) con flecha de acceso directo.
+- **Ventanas** de bordes rectos, borde que se ilumina al enfocarlas y animaciones al abrir, cerrar y minimizar.
 - **Correo rediseñado**: avatar con iniciales, dirección en fuente monoespaciada, cuerpo en panel, enlace con destino real, adjunto como chip, chips de examen que se marcan ✓, panel de pistas, chat con el compañero que “escribe…”, botones de decisión de colores y panel de resultado con sello animado.
 - **Avisos emergentes** (toasts) para correos nuevos, compras, logros, subidas de nivel y guardado.
 - **Pantalla de inicio de turno** tipo terminal con texto que se escribe solo.
 - **Transiciones** con fundido entre menú y escritorio.
 
 ### Efectos y sonido
-- **Sonidos sintetizados por código** (sin archivos): clic y hover en todos los botones, abrir/cerrar ventanas, acierto, error, monedas, subida de nivel, logro, correo nuevo, teclado, tic del temporizador, glitch y alarma.
+- **Sonidos sintetizados por código** (sin archivos): clic y hover en todos los botones, abrir/cerrar ventanas, acierto, error, monedas, subida de nivel, logro, correo nuevo, teclado, tic del temporizador, glitch, alarma y un **chillido digital** cuando aparece la cara.
+- **Música de terror** generada por código (bucle de 12 s): zumbido grave en tritono, latido, notas agudas disonantes que crecen y se apagan, chirridos metálicos y susurros. Suena durante el incidente (fuerte en el sobresalto y más baja en el minijuego) y se apaga con un fundido al contenerlo. No suena si los sobresaltos están desactivados.
 - Texto flotante “+60 ₵”, ventana que se tiñe de verde/rojo, sacudidas al fallar, confeti al subir de nivel, en turnos perfectos, récords y la evaluación final.
-- Incidentes con fondo rojo animado, franjas de interferencia, ventanas de error que aparecen de golpe, sacudidas, alarma, borde que late y temporizador de colores.
+- **Interferencia de señal (glitch) con 16 fotogramas** (`recursos/glitch_frames.webp`, hoja de 4×4): en el **sobresalto del incidente** se reproducen en orden y una cara monstruosa aparece entre la interferencia, se acerca y se disuelve (sustituye a la antigua cara pixelada). Al **equivocarse** (correo, Escáner o minijuego del incidente) salta una ráfaga corta solo con los fotogramas de interferencia, en modo aditivo y con separación de color rojo/cian. Con *Reducir animaciones* se sustituye por un destello rojo suave, y con los sobresaltos desactivados la cara no aparece.
+- Incidentes con fondo rojo animado, interferencia de señal, ventanas de error que aparecen de golpe, sacudidas, alarma, borde que late y temporizador de colores.
 
 ### Jugabilidad
 - **Turno 4 “Ingeniería social”** con 4 correos nuevos (fatiga MFA, archivo compartido legítimo, premio con `.lnk`, encuesta legítima).
@@ -293,7 +302,7 @@ Los ajustes se guardan aparte (`user://ajustes.cfg`) y valen para cualquier part
 | `control.tscn` + `menu_principal.gd` + `opciones_menu.gd` | Menú principal (animaciones / lógica de botones). |
 | `escritorio.tscn` + `escritorio.gd` | Escritorio: iconos, ventanas, barra de tareas, objetivo, intro de turno, incidentes y final. |
 | `estado.gd` *(autoload)* | Datos de la partida, recompensas, racha, reputación, estadísticas, logros, nota final, guardado y ajustes. Aplica el tema global y F11. |
-| `sonido.gd` *(autoload)* | Genera los sonidos al arrancar y los conecta solos a todos los botones. |
+| `sonido.gd` *(autoload)* | Genera los sonidos y la música de terror al arrancar (la música en segundo plano) y conecta los sonidos a todos los botones. |
 | `tema.gd` | Paleta de colores, fuentes y tema visual global. |
 | `fx.gd` | Efectos reutilizables: aparecer, pulso, sacudir, teñir, destello, texto flotante, escritura, avisos, cambio de escena. |
 | `contenido.gd` | Los 16 correos principales y los textos de cada turno. |
@@ -301,9 +310,11 @@ Los ajustes se guardan aparte (`user://ajustes.cfg`) y valen para cualquier part
 | `logros.gd` | Lista de logros. |
 | `ventana_base.gd` | Ventana base (arrastrar, foco, animaciones). Todas las ventanas heredan de ella. |
 | `ventana_correo.gd`, `ventana_turno.gd`, `ventana_tienda.gd`, `ventana_opciones.gd`, `ventana_logros.gd`, `ventana_guia.gd`, `ventana_analizador.gd` | Cada aplicación del escritorio. |
-| `incidente.gd`, `rec_adjunto.gd`, `rec_contrasena.gd`, `cara_pixel.gd` | Incidentes y sus minijuegos. |
+| `incidente.gd`, `rec_adjunto.gd`, `rec_contrasena.gd` | Incidentes y sus minijuegos. |
 | `pantalla_final.gd` | Evaluación final. |
+| `glitch_frames.gd` + `recursos/glitch_frames.webp` | Interferencia de señal animada con los 16 fotogramas (se usa con `Fx.glitch()`). |
 | `fondo_cyber.gd`, `fondo_escritorio.gd`, `icono_escritorio.gd`, `avatar.gd`, `notificaciones.gd`, `confeti.gd` | Componentes visuales. |
+| `recursos/iconos/*.png` | Iconos del escritorio (Correo, Turno, Escáner, Tienda, Logros, Guía y Opciones) con fondo transparente y flecha de acceso directo. |
 
 ### Cómo añadir contenido
 - **Un correo nuevo:** añade un diccionario a `CASOS` en `contenido.gd` con un `id` único que no vayas a cambiar. Si el turno es nuevo, añádelo también a `TURNOS` y sube `TURNO_MAXIMO` en `estado.gd`.

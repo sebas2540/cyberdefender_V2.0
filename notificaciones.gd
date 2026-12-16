@@ -21,8 +21,6 @@ func mostrar(titulo: String, texto: String = "", icono: String = "ℹ",
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var est := Tema.caja(Color(Tema.PANEL_2, 0.97), color, 8, 0, 12, 10)
 	est.border_width_left = 4
-	est.shadow_color = Color(0, 0, 0, 0.45)
-	est.shadow_size = 12
 	p.add_theme_stylebox_override("panel", est)
 
 	var fila := HBoxContainer.new()

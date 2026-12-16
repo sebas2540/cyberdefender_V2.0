@@ -7,32 +7,7 @@ extends Control
 signal terminado(caso_id: String)
 
 const TIEMPO_LIMITE := 75.0
-
-
-## Franjas de interferencia que cubren la pantalla durante el sobresalto.
-class CapaGlitch extends Control:
-	var activo := false:
-		set(v):
-			activo = v
-			queue_redraw()
-
-	func _ready() -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	func _process(_d: float) -> void:
-		if activo:
-			queue_redraw()
-
-	func _draw() -> void:
-		if not activo:
-			return
-		for i in 16:
-			var y := randf() * size.y
-			var h := randf_range(2.0, 18.0)
-			var c := Color(1, 0.1, 0.2, randf_range(0.05, 0.25))
-			if randf() < 0.4:
-				c = Color(0.2, 0.9, 1, randf_range(0.05, 0.2))
-			draw_rect(Rect2(randf_range(-40.0, 40.0), y, size.x, h), c)
+const MAX_FALLOS := 2   # errores permitidos: al llegar a este número se muestra la solución
 
 
 var _caso: Dictionary = {}
@@ -43,9 +18,8 @@ var _ultimo_segundo := -1
 
 var _matriz: FondoCyber
 var _fondo: ColorRect
-var _glitch: CapaGlitch
+var _glitch: GlitchFrames
 var _capa_susto: CenterContainer
-var _cara: CaraPixel
 var _lbl_susto: Label
 var _centro: CenterContainer
 var _panel: PanelContainer
@@ -77,11 +51,13 @@ func _ready() -> void:
 	add_child(_fondo)
 	_fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-	_glitch = CapaGlitch.new()
+	_glitch = GlitchFrames.new()
+	_glitch.intensidad = 1.0
+	_glitch.tiras = 2
 	add_child(_glitch)
 	_glitch.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-	# Capa del sobresalto (cara + texto grande).
+	# Capa del sobresalto: texto grande bajo la cara (la cara está en los fotogramas del glitch).
 	_capa_susto = CenterContainer.new()
 	_capa_susto.visible = false
 	_capa_susto.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -90,9 +66,10 @@ func _ready() -> void:
 	var col := VBoxContainer.new()
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	_capa_susto.add_child(col)
-	_cara = CaraPixel.new()
-	_cara.custom_minimum_size = Vector2(280, 280)
-	col.add_child(_cara)
+	var hueco := Control.new()
+	hueco.custom_minimum_size = Vector2(0, 590)
+	hueco.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(hueco)
 	_lbl_susto = Label.new()
 	_lbl_susto.text = "ACCESO COMPROMETIDO"
 	_lbl_susto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -111,8 +88,6 @@ func _ready() -> void:
 	_panel = PanelContainer.new()
 	_panel.custom_minimum_size = Vector2(800, 520)
 	_estilo_panel = Tema.caja(Color(Tema.PANEL, 0.97), Tema.PELIGRO, 12, 2, 20, 16)
-	_estilo_panel.shadow_color = Color(Tema.PELIGRO, 0.35)
-	_estilo_panel.shadow_size = 20
 	_panel.add_theme_stylebox_override("panel", _estilo_panel)
 	_centro.add_child(_panel)
 	var caja := VBoxContainer.new()
@@ -198,17 +173,22 @@ func _secuencia_susto() -> void:
 		# Interferencias: destellos, cursor falso, ventanas de error y alarma.
 		Sonido.tocar("glitch")
 		Sonido.tocar("alarma", -6.0)
-		_glitch.activo = true
-		_cara.visible = true
-		_cara.deformacion = 0.9
+		Sonido.musica_terror(true, -3.0, 0.3)
+		# La cara aparece entre la interferencia, se acerca y se disuelve (16 fotogramas).
+		_glitch.reproducir_secuencia(2.6)
 		_lbl_susto.text = "ACCESO COMPROMETIDO"
 		var tw := create_tween().set_loops(9)
 		tw.tween_property(_fondo, "color", Color(0.5, 0.0, 0.0, 0.85), 0.08)
 		tw.tween_property(_fondo, "color", Color(0.02, 0.0, 0.05, 0.55), 0.1)
 		_lanzar_cursor_falso()
-		var avisos := _lanzar_ventanas_error()
 		Fx.sacudir(_capa_susto, 16.0, 0.7)
-		await get_tree().create_timer(2.0).timeout
+		# El chillido suena justo cuando la cara aparece entre la interferencia.
+		await get_tree().create_timer(0.6).timeout
+		Sonido.tocar("grito", -2.0)
+		# Las ventanas de error llegan cuando la cara ya se está disolviendo.
+		await get_tree().create_timer(1.1).timeout
+		var avisos := _lanzar_ventanas_error()
+		await get_tree().create_timer(0.9).timeout
 		for a in avisos:
 			if is_instance_valid(a):
 				a.queue_free()
@@ -218,11 +198,19 @@ func _secuencia_susto() -> void:
 	else:
 		# Versión suave: sin cara, sin destellos ni alarma, solo el mensaje.
 		Sonido.tocar("notif")
-		_cara.visible = false
+		_hueco_visible(false)
 		_lbl_susto.text = "Acceso comprometido\nSe activó un incidente de seguridad."
 		_lbl_susto.add_theme_font_size_override("font_size", 28)
 		await get_tree().create_timer(1.5).timeout
 	_capa_susto.visible = false
+	# La música sigue durante el minijuego, más baja para poder concentrarse.
+	Sonido.volumen_musica(-13.0, 1.5)
+
+
+func _hueco_visible(v: bool) -> void:
+	# Sin sobresaltos no se muestra la cara, así que el texto vuelve al centro.
+	var col := _capa_susto.get_child(0)
+	col.get_child(0).visible = v
 
 
 func _lanzar_cursor_falso() -> void:
@@ -293,22 +281,33 @@ func _empezar_recuperacion() -> void:
 	Fx.aparecer(_panel, 0.3, 0.92)
 	if _tw_pulso == null or not _tw_pulso.is_valid():
 		_tw_pulso = create_tween().set_loops()
-		_tw_pulso.tween_property(_estilo_panel, "shadow_size", 34, 0.7).set_trans(Tween.TRANS_SINE)
-		_tw_pulso.tween_property(_estilo_panel, "shadow_size", 16, 0.7).set_trans(Tween.TRANS_SINE)
+		# Borde que late entre rojo intenso y rojo oscuro (colores sólidos).
+		_tw_pulso.tween_property(_estilo_panel, "border_color", Color(1.0, 0.25, 0.3), 0.6).set_trans(Tween.TRANS_SINE)
+		_tw_pulso.tween_property(_estilo_panel, "border_color", Color(0.45, 0.06, 0.1), 0.6).set_trans(Tween.TRANS_SINE)
 
 
 func _fallar(motivo: String) -> void:
 	# Fallar no borra nada: se reinicia el minijuego con una ayuda más.
 	_con_tiempo = false
 	_ayuda += 1
+	if _ayuda >= MAX_FALLOS:
+		Sonido.tocar("error")
+		Fx.sacudir(_panel, 8.0)
+		_ganar(true)
+		return
 	Sonido.tocar("error")
 	Fx.destello(self, Color(Tema.PELIGRO, 0.3))
+	Fx.glitch(self, 0.6, 0.9, false)
 	_empezar_recuperacion()
 	Fx.sacudir(_panel, 10.0)
-	_lbl_aviso.text = "✖ No salió bien: %s\nHe reiniciado el incidente con más ayuda (nivel %d)." % [motivo, _ayuda]
+	var quedan := MAX_FALLOS - _ayuda
+	_lbl_aviso.text = "✖ No salió bien: %s\nHe reiniciado el incidente con más ayuda. Te %s %d %s." % [
+		motivo, "queda" if quedan == 1 else "quedan", quedan, "intento" if quedan == 1 else "intentos"]
 
 
-func _ganar() -> void:
+## agotado = true cuando se superan los errores permitidos: el incidente se cierra
+## igual (para no quedarse atascado), pero se muestra la solución y no da el logro.
+func _ganar(agotado: bool = false) -> void:
 	_con_tiempo = false
 	if _tw_pulso != null and _tw_pulso.is_valid():
 		_tw_pulso.kill()
@@ -316,17 +315,29 @@ func _ganar() -> void:
 		h.queue_free()
 	_barra_tiempo.visible = false
 	_lbl_tiempo.visible = false
-	_lbl_titulo.text = "Incidente contenido"
-	_lbl_icono.text = "✔"
-	_lbl_icono.add_theme_color_override("font_color", Tema.OK)
 	_lbl_aviso.text = ""
-	_estilo_panel.border_color = Tema.OK
-	_estilo_panel.shadow_color = Color(Tema.OK, 0.35)
-	_estilo_panel.shadow_size = 24
-	_matriz.color_base = Tema.OK
-	Sonido.tocar("ok")
-	Fx.destello(self, Color(Tema.OK, 0.25))
-	Estado.desbloquear("superviviente")
+	Sonido.musica_terror(false, 1.5)
+	if agotado:
+		_lbl_titulo.text = "Intentos agotados: el equipo de TI contuvo el incidente"
+		_lbl_icono.text = "✖"
+		_lbl_icono.add_theme_color_override("font_color", Tema.AVISO)
+		_estilo_panel.border_color = Tema.AVISO
+		_matriz.color_base = Tema.AVISO
+		var sol := Label.new()
+		sol.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		sol.add_theme_color_override("font_color", Tema.AVISO)
+		sol.text = "Te equivocaste %d veces, el máximo permitido. Esta era la solución:\n%s" % [MAX_FALLOS, _solucion()]
+		_zona_juego.add_child(sol)
+		Fx.aparecer(sol, 0.3, 0.97)
+	else:
+		_lbl_titulo.text = "Incidente contenido"
+		_lbl_icono.text = "✔"
+		_lbl_icono.add_theme_color_override("font_color", Tema.OK)
+		_estilo_panel.border_color = Tema.OK
+		_matriz.color_base = Tema.OK
+		Sonido.tocar("ok")
+		Fx.destello(self, Color(Tema.OK, 0.25))
+		Estado.desbloquear("superviviente")
 
 	var pct := 75 if Estado.mejoras.has("seguro") else 50
 	var expl := Label.new()
@@ -345,7 +356,14 @@ func _ganar() -> void:
 	_zona_juego.add_child(b)
 
 
+func _solucion() -> String:
+	if str(_caso.get("incidente", "")) == "contrasena":
+		return "1) Cerrar las sesiones desconocidas, 2) cambiar la contraseña y 3) activar la verificación adicional. Primero se corta el acceso del atacante; reenviar el correo o ignorarlo empeora el problema."
+	return "Poner en cuarentena «%s»: llegó por correo, se ejecutó a las 10:42 justo antes de la alarma, no tiene firma digital y abrió una conexión a internet." % str(_caso.get("adjunto", "el adjunto del correo"))
+
+
 func _terminar() -> void:
+	Sonido.musica_terror(false, 0.6)
 	Estado.incidente_pendiente = ""
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_centro.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -353,3 +371,8 @@ func _terminar() -> void:
 	var tw := create_tween()
 	tw.tween_property(self, "modulate:a", 0.0, 0.3)
 	tw.tween_callback(queue_free)
+
+
+func _exit_tree() -> void:
+	# Por si se sale del incidente de otra forma (volver al menú, cerrar el juego).
+	Sonido.musica_terror(false, 0.3)

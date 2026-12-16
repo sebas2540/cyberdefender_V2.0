@@ -14,7 +14,7 @@ var _ultimo_tono := 0
 
 func _construir_contenido() -> void:
 	_seccion("♿  Accesibilidad")
-	_chk_sustos = _casilla("Permitir sobresaltos (cara pixelada, destellos y alarma)", _cambiar_sustos)
+	_chk_sustos = _casilla("Permitir sobresaltos (cara monstruosa, destellos y alarma)", _cambiar_sustos)
 	_chk_sin_tiempo = _casilla("Incidentes sin temporizador", _cambiar_sin_tiempo)
 	_chk_animaciones = _casilla("Reducir animaciones (sin sacudidas, rebotes ni confeti)", _cambiar_animaciones)
 

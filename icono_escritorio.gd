@@ -1,6 +1,17 @@
 class_name IconoEscritorio
 extends Button
-## Icono del escritorio: baldosa de color con símbolo, nombre e insignia de avisos.
+## Icono del escritorio: imagen del programa (recursos/iconos), nombre e insignia de avisos.
+## Si no hay imagen para ese nombre, usa la baldosa de color con el símbolo.
+
+const IMAGENES := {
+	"Correo": preload("res://recursos/iconos/correo.png"),
+	"Turno": preload("res://recursos/iconos/turno.png"),
+	"Escáner": preload("res://recursos/iconos/escaner.png"),
+	"Tienda": preload("res://recursos/iconos/tienda.png"),
+	"Logros": preload("res://recursos/iconos/logros.png"),
+	"Guía": preload("res://recursos/iconos/guia.png"),
+	"Opciones": preload("res://recursos/iconos/opciones.png"),
+}
 
 var _baldosa: PanelContainer
 var _insignia: PanelContainer
@@ -25,23 +36,30 @@ func configurar(simbolo: String, nombre: String, color: Color) -> void:
 	add_child(col)
 	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-	_baldosa = PanelContainer.new()
-	_baldosa.custom_minimum_size = Vector2(54, 54)
-	_baldosa.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_baldosa.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var est := Tema.caja(Color(color.darkened(0.6), 0.92), color, 14, 1, 0, 0)
-	est.shadow_color = Color(color, 0.35)
-	est.shadow_size = 8
-	_baldosa.add_theme_stylebox_override("panel", est)
-	col.add_child(_baldosa)
-
-	var s := Label.new()
-	s.text = simbolo
-	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	s.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	s.add_theme_font_size_override("font_size", 26)
-	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_baldosa.add_child(s)
+	if IMAGENES.has(nombre):
+		var img := TextureRect.new()
+		img.texture = IMAGENES[nombre]
+		img.custom_minimum_size = Vector2(58, 58)
+		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		img.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		img.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		col.add_child(img)
+	else:
+		_baldosa = PanelContainer.new()
+		_baldosa.custom_minimum_size = Vector2(54, 54)
+		_baldosa.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		_baldosa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_baldosa.add_theme_stylebox_override("panel", Tema.caja(color.darkened(0.6), color, 0, 1, 0, 0))
+		col.add_child(_baldosa)
+		var s := Label.new()
+		s.text = simbolo
+		s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		s.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		s.add_theme_font_size_override("font_size", 26)
+		s.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_baldosa.add_child(s)
 
 	var n := Label.new()
 	n.text = nombre

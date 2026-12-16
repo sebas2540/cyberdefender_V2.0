@@ -122,7 +122,7 @@ func _aplicar(clave: String) -> void:
 	b.disabled = true
 	var paso: Dictionary = _pasos[_hechas.size() - 1]
 	var est: StyleBoxFlat = paso["estilo"]
-	est.bg_color = Color(Tema.OK, 0.15)
+	est.bg_color = Tema.solido(Color(Tema.OK, 0.15))
 	est.border_color = Tema.OK
 	var l: Label = paso["etiqueta"]
 	l.text = "✔ " + str(CORTO[clave])

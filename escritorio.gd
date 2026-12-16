@@ -56,7 +56,7 @@ func _ready() -> void:
 	_capa_ventanas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	_correo = VentanaCorreo.new()
-	_correo.configurar("Correo", Vector2(880, 560), "✉")
+	_correo.configurar("Correo", Vector2(1040, 570), "✉")
 	_registrar(_correo)
 	_correo.incidente_solicitado.connect(_al_incidente)
 	_correo.caso_resuelto.connect(_al_resolver_caso)
@@ -176,8 +176,6 @@ func _construir_objetivo() -> void:
 	_panel_objetivo = PanelContainer.new()
 	_panel_objetivo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var est := Tema.caja(Color(Tema.PANEL, 0.82), Color(Tema.ACENTO, 0.5), 18, 1, 18, 8)
-	est.shadow_color = Color(0, 0, 0, 0.35)
-	est.shadow_size = 10
 	_panel_objetivo.add_theme_stylebox_override("panel", est)
 	centro.add_child(_panel_objetivo)
 	var fila := HBoxContainer.new()

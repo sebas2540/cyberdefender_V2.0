@@ -262,13 +262,14 @@ func _responder(peligroso: bool) -> void:
 		Sonido.tocar("fallo_corto")
 		_destellar_tarjeta(Tema.PELIGRO)
 		Fx.sacudir(_tarjeta, 8.0, 0.25)
+		Fx.glitch(_tarjeta, 0.3, 0.6, false)
 	_actualizar_marcador()
 	_siguiente_elemento()
 
 
 func _destellar_tarjeta(c: Color) -> void:
 	_estilo_tarjeta.border_color = c
-	_estilo_tarjeta.bg_color = Color(c, 0.12)
+	_estilo_tarjeta.bg_color = Tema.solido(Color(c, 0.12))
 	var tw := create_tween().set_parallel(true)
 	tw.tween_property(_estilo_tarjeta, "border_color", Tema.BORDE, 0.4)
 	tw.tween_property(_estilo_tarjeta, "bg_color", Color(0.05, 0.08, 0.15), 0.4)

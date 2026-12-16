@@ -61,13 +61,28 @@ static func _sistema(nombres: Array, peso: int) -> Font:
 
 
 # ---------------- Utilidades de estilo ----------------
-static func caja(fondo: Color, borde: Color = TRANSPARENTE, radio: int = 6,
+## Estilo visual del juego: esquinas rectas y colores sólidos (sin transparencias).
+## Un color semitransparente se convierte en el tono opaco equivalente sobre el panel.
+static func solido(c: Color, base: Color = PANEL) -> Color:
+	if c.a <= 0.001:
+		return c                     # transparente a propósito (sin fondo / sin borde)
+	if c.a >= 0.999:
+		return Color(c, 1.0)
+	var r := base.lerp(Color(c, 1.0), c.a)
+	r.a = 1.0
+	return r
+
+
+## Caja con esquinas rectas y colores sólidos. "radio" se conserva por compatibilidad,
+## pero ya no se usa: todas las esquinas del juego son rectas.
+static func caja(fondo: Color, borde: Color = TRANSPARENTE, _radio: int = 0,
 		ancho: int = 0, mh: float = 10.0, mv: float = 5.0) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
-	s.bg_color = fondo
-	s.border_color = borde
+	s.bg_color = solido(fondo)
+	s.border_color = solido(borde)
 	s.set_border_width_all(ancho)
-	s.set_corner_radius_all(radio)
+	s.set_corner_radius_all(0)
+	s.anti_aliasing = false
 	s.content_margin_left = mh
 	s.content_margin_right = mh
 	s.content_margin_top = mv
@@ -268,8 +283,6 @@ static func crear() -> Theme:
 		borde.expand_margin_right = 6
 		borde.expand_margin_bottom = 6
 		borde.expand_margin_top = 34
-		borde.shadow_color = Color(0, 0, 0, 0.5)
-		borde.shadow_size = 18
 		t.set_stylebox(e, "Window", borde)
 	t.set_color("title_color", "Window", TEXTO)
 	t.set_font("title_font", "Window", negrita())

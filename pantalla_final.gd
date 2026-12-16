@@ -27,8 +27,6 @@ func _ready() -> void:
 	_panel = PanelContainer.new()
 	_panel.custom_minimum_size = Vector2(640, 0)
 	var est := Tema.caja(Color(Tema.PANEL, 0.96), color, 14, 2, 28, 22)
-	est.shadow_color = Color(color, 0.3)
-	est.shadow_size = 30
 	_panel.add_theme_stylebox_override("panel", est)
 	centro.add_child(_panel)
 
